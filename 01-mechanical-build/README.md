@@ -64,6 +64,10 @@ Well without motors an arm is just a rigid statue but we use motors located a ke
   
   * note a fourth servo controlls a gripper- this does not count as a degree of freedom because it does not serve as a wrist joint.
 
+
+<img width="442" height="377" alt="image" src="https://github.com/user-attachments/assets/ef51dfe1-e7d5-4906-9d40-62e406082fc1" />
+
+
 **What tools do you need to build:**
 
       Drill
@@ -79,6 +83,11 @@ Well without motors an arm is just a rigid statue but we use motors located a ke
 <img width="300" height="400" alt="images (5)" src="https://github.com/user-attachments/assets/076405b1-7f84-4532-8b8a-1066aed9b076" />
 <img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/9cd7ec7d-90c7-4798-ada2-7164d97765b1" />
 <p>
+
+
+**Putting it all toghether**
+
+
 
 
 
