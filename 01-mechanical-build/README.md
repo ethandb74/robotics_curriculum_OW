@@ -52,7 +52,33 @@ If you are using a Makerspace or Library 3D Printer follow the instructions:
 
 You will rarely plug your own laptop directly into a public 3D printer. Most makerspaces have a dedicated computer next to the printers, or they use SD cards and USB drives to transfer files.
 
-1. **Bring Your Files:** Save the `.stl` files onto a USB flash drive (or access them from Google Drive/GitHub on their shop computer).
-2. **Slice on Their Computer:** Open the slicer software on the makerspace computer—it is already pre-configured with the exact settings for their printers. Import your `.stl`, set **PLA**, **20%–30% infill**, and **Supports**, then click **Slice**.
-3. **Transfer to the Printer:** Export the `.gcode` file onto the printer's SD card or USB stick (or click **Send to Printer** if they use Wi-Fi).
-4. **Start & Watch Layer 1:** Ask staff to confirm the bed is ready, select your file on the printer screen, and press **Print**. Watch for 2 minutes to make sure the first layer sticks cleanly to the bed.
+* **Bring Your Files:** Save the `.stl` files onto a USB flash drive (or access them from Google Drive/GitHub on their shop computer).
+* **Slice on Their Computer:** Open the slicer software on the makerspace computer—it is already pre-configured with the exact settings for their printers. Click Slice
+* **Transfer to the Printer:** Export the `.gcode` file onto the printer's SD card or USB stick (or click **Send to Printer** if they use Wi-Fi).
+* **Start & Watch Layer 1:** Ask staff to confirm the bed is ready, select your file on the printer screen, and press **Print**. Watch for 2 minutes to make sure the first layer sticks cleanly to the bed.
+
+  # Assembling the Actual Arm
+
+First how does the arm work.
+Well without motors an arm is just a rigid statue but we use motors located a key joints to articulate the arm and make it useful. Just like how the human body has joints for our shoulder, elbow, wrist etc.       a robot has joints with similar names. For the arm we are building there is a base that points the robot left or right. On top of that is a shoulder joint that moves up and down after that is an elbow             joint. So in total this is 3 Joints where the robot can move freely this is described as 3-DOF (3 Degrees of Freedom)
+  
+  * note a fourth servo controlls a gripper- this does not count as a degree of freedom because it does not serve as a wrist joint.
+
+**What tools do you need to build:**
+
+      Drill
+
+      Pilot Hole  Drill Bit
+
+      Small Phillips Head
+
+      Hot Glue Gun with Strong Glue
+
+<p = align="center">
+<img width="300" height="400" alt="download" src="https://github.com/user-attachments/assets/68dcf3dd-3a23-4590-9414-846cc499f2c4" />
+<img width="300" height="400" alt="images (5)" src="https://github.com/user-attachments/assets/076405b1-7f84-4532-8b8a-1066aed9b076" />
+<img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/9cd7ec7d-90c7-4798-ada2-7164d97765b1" />
+<p>
+
+
+
