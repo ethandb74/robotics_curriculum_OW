@@ -87,6 +87,30 @@ Well without motors an arm is just a rigid statue but we use motors located a ke
 
 **Putting it all toghether**
 
+The first step I did once I had all my supplies, materials, and 3D prints layed out is attaching the circular servo horns to the two arm links that need it. 
+Below is an image going through the steps. If you are curious what screw I am using it is the standard screws that come with MG996R servos.  (see amazon link above)
+
+Keep in mind I had to drill a small pilot hole in the 3D printed arm link before I screwed it in. Make sure it aligns with the holes in the circular servo horn. 
+I often had to increase the size of my pilot hole. **You can always expand a hole but you cannot make it smaller- so start small and work up**
+<p = align="center">
+<img width="774" height="1292" alt="IMG_5564" src="https://github.com/user-attachments/assets/a11be068-ffeb-415d-9860-e2d6984d7093" />
+<p>
+
+**The same process is used for attaching the servos. Start with a pilot hole and manually put in the screw.
+**
+
+<p = align="center">
+<img width="4032" height="3024" alt="IMG_5566" src="https://github.com/user-attachments/assets/29d9f772-3f86-4375-9ef6-c73b6efdb194" />
+<p>
+
+
+Quick Tip for assembling the base:
+It is relatively straight forward once you have the parts printed out but make sure to attach the two semi-circles to the hollow base 
+(ensure they can rotate freely and then secure them together with screws or glue. Then insert and glue the correct size [servo horn](https://futabausa.com/product/fsh-6x/).
+
+If this doesn't make any sense print out the componants and get building!
+
+
 
 
 
