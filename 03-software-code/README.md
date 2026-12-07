@@ -48,46 +48,48 @@ Once you are in the Arduino IDE and make a "New Sketch"
 
 The code is as follows with an explanation below:
 
-'''cpp
+```cpp
 #include <Servo.h>
-      
-      // 1. Create a Servo object named "myServo"
-      // Define the digital pin where the signal wire is plugged in
-      Servo myServo;
-      const int servoPin = 9; 
-      
-      void setup() {
-        // 2. Start serial communication so we can talk to the Arduino
-        Serial.begin(9600);
-        
-        // 3. Attach the servo object to pin 9
-        myServo.attach(servoPin);
-      
-        // 4. Send the servo to a safe starting center position (90 degrees)
-        myServo.write(90);
-        
-        Serial.println("Single Servo Ready! Type an angle (0 to 180) and press Enter:");
-      }
-      
-      void loop() {
-        // 5. Check if the user typed something into the Serial Monitor
-        if (Serial.available() > 0) {
-          
-          // Read the typed number as an integer angle
-          int targetAngle = Serial.parseInt();
-      
-          // Constrain the angle to a safe physical servo range (0 to 180 degrees)
-          targetAngle = constrain(targetAngle, 0, 180);
-      
-          // 6. Command the servo motor to move to that angle
-          myServo.write(targetAngle);
-      
-          // 7. Print feedback back to the Serial Monitor screen
-          Serial.print("Servo moved to: ");
-          Serial.print(targetAngle);
-          Serial.println(" degrees.");
-        }
-      }
+
+// 1. Create a Servo object named "myServo"
+Servo myServo;
+
+// Define the digital pin where the signal wire is plugged in
+const int servoPin = 9;     
+
+void setup() {
+  // 2. Start serial communication so we can talk to the Arduino
+  Serial.begin(9600);
+  
+  // 3. Attach the servo object to pin 9
+  myServo.attach(servoPin);
+
+  // 4. Send the servo to a safe starting center position (90 degrees)
+  myServo.write(90);
+  
+  Serial.println("Single Servo Ready! Type an angle (0 to 180) and press Enter:");
+}
+
+void loop() {
+  // 5. Check if the user typed something into the Serial Monitor
+  if (Serial.available() > 0) {
+    
+    // Read the typed number as an integer angle
+    int targetAngle = Serial.parseInt();
+
+    // Constrain the angle to a safe physical servo range (0 to 180 degrees)
+    targetAngle = constrain(targetAngle, 0, 180);
+
+    // 6. Command the servo motor to move to that angle
+    myServo.write(targetAngle);
+
+    // 7. Print feedback back to the Serial Monitor screen
+    Serial.print("Servo moved to: ");
+    Serial.print(targetAngle);
+    Serial.println(" degrees.");
+  }
+ }
+```
 
 **Explination**
 
@@ -278,3 +280,96 @@ void MoveTo(float x, float y, float z) {
     Serial.println("ERROR: Target out of physical reach!");
   }
 }
+```
+
+# Module: Controlling Your Robotic Arm with Python (PyFirmata)
+
+Now that you have mastered controlling your servos directly through the Arduino IDE, it is time to level up. In this module, you will learn how to connect your Arduino to your computer and control your robotic arm using **Python**, opening the door to advanced computer vision, game controllers, and AI tracking!
+
+---
+
+## 1. What is PyFirmata?
+
+Up until now, your C++ code ran directly *on* the Arduino chip. **PyFirmata** (specifically `pyfirmata2`) changes the architecture:
+1. You flash a special program called **StandardFirmata** onto your Arduino Uno (via the Arduino IDE). This turns your Arduino into a "dumb" slave device that listens for commands.
+2. Your **Python script** runs on your computer, acting as the real brain. 
+3. Python sends electrical commands over the USB serial cable (`COM7`) to move the servos, allowing you to harness the full power of your PC's CPU, libraries, and camera.
+
+---
+
+## 2. Installation & Setup
+
+Before running Python code, make sure you have done two things:
+1. **Flash StandardFirmata:** Open your Arduino IDE, go to **File > Examples > Firmata > StandardFirmata**, and upload it to your Arduino Uno on `COM7`.
+2. **Install Python Libraries:** Open your terminal or command prompt and install the pyfirmata2 package:
+   ```bash
+   pip install pyfirmata2
+   ````
+
+Here is a clean Python script that lets you type angle numbers into your computer's terminal to control a servo plugged into digital pin `9`:
+
+```python
+from pyfirmata2 import Arduino, util
+import time
+
+# Define your Arduino serial port (match your Arduino IDE setting)
+PORT = 'COM7'
+
+print("Connecting to Arduino on", PORT)
+board = Arduino(PORT)
+
+# Start iterator thread to prevent serial buffer overflow
+it = util.Iterator(board)
+it.start()
+
+# Setup digital pin 9 as a servo ('s')
+servo_pin = board.get_pin('d:9:s')
+
+print("Connected! Type an angle (0 to 180) or 'q' to quit.")
+
+try:
+    while True:
+        user_input = input("Enter servo angle (0-180): ")
+        
+        if user_input.lower() == 'q':
+            break
+            
+        angle = int(user_input)
+        
+        if 0 <= angle <= 180:
+            servo_pin.write(angle)
+            print(f"Success! Servo moved to {angle} degrees.")
+        else:
+            print("Error: Please enter a number between 0 and 180.")
+
+except KeyboardInterrupt:
+    print("\nExiting program...")
+
+finally:
+    board.exit()
+    print("Arduino disconnected safely.")
+```
+**Code Explanation**
+* Arduino(PORT): Connects Python directly to your Arduino Uno over the USB port (COM7), establishing the communication link.
+
+* util.Iterator(board): Runs in the background on a separate thread to keep the serial communication buffer clean so your computer doesn't freeze or lag when sending continuous commands.
+
+* board.get_pin('d:9:s'): Tells pyfirmata to look at Digital pin 9 and configure it as a Servo motor.
+
+*servo_pin.write(angle): Sends the target angle over USB, commanding the hardware to rotate the motor instantly.
+
+
+# Opening Doors to Advanced Control Systems
+
+Moving your control logic from Arduino C++ to Python is a massive turning point. Because Python can process heavy data streams instantly, this exact same setup paves the way for incredible interactive projects:
+
+    Computer Vision & OpenCV: Using a webcam to detect colored blocks, faces, or AprilTags, and dynamically updating servo angles to track targets in real time.
+    
+    Gamepad & Xbox Controllers: Plugging a USB controller into your PC and mapping joystick axes or trigger buttons directly to your robotic arm joints.
+    
+    Hand Tracking & AI: Using libraries like Google MediaPipe to track your hand movements via webcam and mirror them with the robotic arm.
+    
+    Voice Recognition: Using speech-to-text libraries to control your robot using spoken voice commands.
+
+## Good Luck!
+Building an open-source robotic arm  from scratch is an incredible undertaking. Good luck with bringing this project to life!
